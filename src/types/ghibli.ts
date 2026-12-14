@@ -9,7 +9,7 @@ export type Film = {
   release_date: string
   running_time: string
   rt_score: string
-  people: string[] // URLs des personnages (parfois juste ".../people/" sans id)
+  people: string[]
 }
 
 export type Person = {

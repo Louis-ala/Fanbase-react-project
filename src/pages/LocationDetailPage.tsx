@@ -5,7 +5,6 @@ import { getFilms, getLocation, getPeople, idDepuisUrl } from '../services/api/g
 import Loader from '../components/Loader.tsx'
 import ErrorMessage from '../components/ErrorMessage.tsx'
 
-// L'API met "TODO" quand l'information n'est pas renseignée
 function afficher(valeur: string) {
   return valeur === 'TODO' || valeur === '' ? 'Non renseigné' : valeur
 }
@@ -27,8 +26,6 @@ function LocationDetailPage() {
       setLocation(null)
 
       try {
-        // Le lieu ne contient que des URLs : on charge aussi les films
-        // et les personnages pour afficher leurs noms
         const [locationData, filmsData, peopleData] = await Promise.all([
           getLocation(id ?? '', controller.signal),
           getFilms(controller.signal),
@@ -65,12 +62,11 @@ function LocationDetailPage() {
     return (
       <main>
         <ErrorMessage message={error ?? 'Impossible de charger ce lieu.'} />
-        <Link to="/locations">← Tous les lieux</Link>
+        <Link to="/locations" className="retour">← Tous les lieux</Link>
       </main>
     )
   }
 
-  // URLs -> ids -> objets complets ("TODO" ne correspond à aucun id, il est ignoré)
   const filmIds = location.films.map(idDepuisUrl)
   const filmsDuLieu = films.filter((film) => filmIds.includes(film.id))
   const residentIds = location.residents.map(idDepuisUrl)
@@ -78,44 +74,60 @@ function LocationDetailPage() {
 
   return (
     <main>
-      <Link to="/locations">← Tous les lieux</Link>
-      <article>
-        <h1>{location.name}</h1>
+      <Link to="/locations" className="retour">← Tous les lieux</Link>
+      <article className="planche mt-5">
+        <div className="bandeau-lieu border-b-2 border-wood-950 px-5 pt-12 pb-5 sm:px-8">
+          <h1 className="m-0 text-[clamp(2rem,8vw,3.75rem)] [overflow-wrap:anywhere]">{location.name}</h1>
+        </div>
 
-        <dl>
-          <dt>Climat</dt>
-          <dd>{afficher(location.climate)}</dd>
-          <dt>Terrain</dt>
-          <dd>{afficher(location.terrain)}</dd>
-          <dt>Surface d’eau</dt>
-          <dd>{location.surface_water === 'TODO' ? 'Non renseigné' : `${location.surface_water} %`}</dd>
-        </dl>
+        <div className="p-5 sm:p-8">
+          <dl className="cases">
+          <div>
+            <dt>Climat</dt>
+            <dd>{afficher(location.climate)}</dd>
+          </div>
+          <div>
+            <dt>Terrain</dt>
+            <dd>{afficher(location.terrain)}</dd>
+          </div>
+          <div>
+            <dt>Surface d’eau</dt>
+            <dd>{location.surface_water === 'TODO' ? 'Non renseigné' : `${location.surface_water} %`}</dd>
+          </div>
+          </dl>
 
-        <h2>Films</h2>
-        {filmsDuLieu.length === 0 ? (
-          <p>Aucun film renseigné.</p>
-        ) : (
-          <ul>
-            {filmsDuLieu.map((film) => (
-              <li key={film.id}>
-                <Link to={`/films/${film.id}`}>{film.title}</Link>
-              </li>
-            ))}
-          </ul>
-        )}
+          <div className="mt-8 grid gap-8 md:grid-cols-2">
+            <section>
+              <h2 className="mt-0 mb-4 text-2xl">Films</h2>
+              {filmsDuLieu.length === 0 ? (
+                <p className="m-0 text-ink-soft">Aucun film renseigné.</p>
+              ) : (
+                <ul className="correspondances vers-film">
+                  {filmsDuLieu.map((film) => (
+                    <li key={film.id}>
+                      <Link to={`/films/${film.id}`}>{film.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
 
-        <h2>Habitants</h2>
-        {residents.length === 0 ? (
-          <p>Aucun habitant renseigné.</p>
-        ) : (
-          <ul>
-            {residents.map((person) => (
-              <li key={person.id}>
-                <Link to={`/people/${person.id}`}>{person.name}</Link>
-              </li>
-            ))}
-          </ul>
-        )}
+            <section>
+              <h2 className="mt-0 mb-4 text-2xl">Habitants</h2>
+              {residents.length === 0 ? (
+                <p className="m-0 text-ink-soft">Aucun habitant renseigné.</p>
+              ) : (
+                <ul className="correspondances vers-personnage">
+                  {residents.map((person) => (
+                    <li key={person.id}>
+                      <Link to={`/people/${person.id}`}>{person.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          </div>
+        </div>
       </article>
     </main>
   )

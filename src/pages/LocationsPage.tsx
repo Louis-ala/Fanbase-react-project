@@ -37,7 +37,6 @@ function LocationsPage() {
     return () => controller.abort()
   }, [])
 
-  // 1. On filtre par nom  2. On trie par ordre alphabétique
   const termeRecherche = normaliser(recherche)
   const locationsVisibles = locations
     .filter((location) => normaliser(location.name).includes(termeRecherche))
@@ -45,16 +44,22 @@ function LocationsPage() {
 
   return (
     <main>
-      <h1>Lieux</h1>
+      <h1 className="mt-0 mb-8 text-[clamp(2.25rem,9vw,3.75rem)] text-paper">Lieux</h1>
 
-      <section aria-label="Recherche">
-        <label htmlFor="recherche-lieu">Rechercher un lieu</label>
+      <section
+        aria-label="Recherche"
+        className="mb-8 max-w-xl border-2 border-wood-950 bg-[var(--stage-deep)] p-4 sm:p-5"
+      >
+        <label htmlFor="recherche-lieu" className="etiquette">
+          Rechercher un lieu
+        </label>
         <input
           id="recherche-lieu"
           type="search"
           placeholder="Ex. Irontown"
           value={recherche}
           onChange={(event) => setRecherche(event.target.value)}
+          className="champ"
         />
       </section>
 
@@ -63,9 +68,12 @@ function LocationsPage() {
       ) : error ? (
         <ErrorMessage message={error} />
       ) : locationsVisibles.length === 0 ? (
-        <p>Aucun lieu trouvé.</p>
+        <p className="planche inline-block px-5 py-3 font-bold">Aucun lieu trouvé.</p>
       ) : (
-        <section aria-label="Liste des lieux">
+        <section
+          aria-label="Liste des lieux"
+          className="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-5 sm:gap-6"
+        >
           {locationsVisibles.map((location) => (
             <LocationCard
               key={location.id}

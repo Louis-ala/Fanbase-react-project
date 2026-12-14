@@ -21,8 +21,6 @@ function PersonDetailPage() {
       setPerson(null)
 
       try {
-        // Le personnage ne contient que les URLs de ses films :
-        // on charge aussi la liste des films pour afficher leurs titres
         const [personData, filmsData] = await Promise.all([
           getPerson(id ?? '', controller.signal),
           getFilms(controller.signal),
@@ -57,7 +55,7 @@ function PersonDetailPage() {
     return (
       <main>
         <ErrorMessage message={error ?? 'Impossible de charger ce personnage.'} />
-        <Link to="/people">← Tous les personnages</Link>
+        <Link to="/people" className="retour">← Tous les personnages</Link>
       </main>
     )
   }
@@ -68,33 +66,47 @@ function PersonDetailPage() {
 
   return (
     <main>
-      <Link to="/people">← Tous les personnages</Link>
-      <article>
-        <h1>{person.name}</h1>
+      <Link to="/people" className="retour">← Tous les personnages</Link>
+      <article className="planche mt-5">
+        <div className="bandeau-personnage border-b-2 border-wood-950 px-5 pt-12 pb-5 sm:px-8">
+          <h1 className="m-0 text-[clamp(2rem,8vw,3.75rem)] [overflow-wrap:anywhere]">{person.name}</h1>
+        </div>
 
-        <dl>
-          <dt>Genre</dt>
-          <dd>{person.gender}</dd>
-          <dt>Âge</dt>
-          <dd>{person.age || 'Non renseigné'}</dd>
-          <dt>Couleur des yeux</dt>
-          <dd>{person.eye_color}</dd>
-          <dt>Couleur des cheveux</dt>
-          <dd>{person.hair_color}</dd>
-        </dl>
+        <div className="p-5 sm:p-8">
+          <dl className="cases">
+          <div>
+            <dt>Genre</dt>
+            <dd>{person.gender}</dd>
+          </div>
+          <div>
+            <dt>Âge</dt>
+            <dd>{person.age || 'Non renseigné'}</dd>
+          </div>
+          <div>
+            <dt>Couleur des yeux</dt>
+            <dd>{person.eye_color}</dd>
+          </div>
+          <div>
+            <dt>Couleur des cheveux</dt>
+            <dd>{person.hair_color}</dd>
+          </div>
+          </dl>
 
-        <h2>Apparaît dans</h2>
-        {filmsDuPersonnage.length === 0 ? (
-          <p>Aucun film renseigné.</p>
-        ) : (
-          <ul>
-            {filmsDuPersonnage.map((film) => (
-              <li key={film.id}>
-                <Link to={`/films/${film.id}`}>{film.title}</Link> ({film.release_date})
-              </li>
-            ))}
-          </ul>
-        )}
+          <h2 className="mt-8 mb-4 text-2xl">Apparaît dans</h2>
+          {filmsDuPersonnage.length === 0 ? (
+            <p className="m-0 text-ink-soft">Aucun film renseigné.</p>
+          ) : (
+            <ul className="correspondances vers-film">
+              {filmsDuPersonnage.map((film) => (
+                <li key={film.id}>
+                  <Link to={`/films/${film.id}`}>
+                    {film.title} <span className="tabular font-normal">({film.release_date})</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </article>
     </main>
   )

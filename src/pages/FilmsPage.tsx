@@ -63,43 +63,65 @@ function FilmsPage() {
 
   return (
     <main>
-      <h1>Films</h1>
+      <h1 className="mt-0 mb-8 text-[clamp(2.25rem,9vw,3.75rem)] text-paper">Films</h1>
 
-      <section aria-label="Recherche et filtres">
-        <label htmlFor="recherche-film">Rechercher un film</label>
-        <input
-          id="recherche-film"
-          type="search"
-          placeholder="Ex. Totoro"
-          value={recherche}
-          onChange={(event) => setRecherche(event.target.value)}
-        />
+      <section
+        aria-label="Recherche et filtres"
+        className="mb-6 grid gap-4 border-2 border-wood-950 bg-[var(--stage-deep)] p-4 sm:grid-cols-[2fr_1fr_1fr] sm:p-5"
+      >
+        <div>
+          <label htmlFor="recherche-film" className="etiquette">
+            Rechercher un film
+          </label>
+          <input
+            id="recherche-film"
+            type="search"
+            placeholder="Ex. Totoro"
+            value={recherche}
+            onChange={(event) => setRecherche(event.target.value)}
+            className="champ"
+          />
+        </div>
 
-        <label htmlFor="filtre-realisateur">Réalisateur</label>
-        <select
-          id="filtre-realisateur"
-          value={realisateur}
-          onChange={(event) => setRealisateur(event.target.value)}
-        >
-          <option value="">Tous</option>
-          {realisateurs.map((nom) => (
-            <option key={nom} value={nom}>
-              {nom}
-            </option>
-          ))}
-        </select>
+        <div>
+          <label htmlFor="filtre-realisateur" className="etiquette">
+            Réalisateur
+          </label>
+          <select
+            id="filtre-realisateur"
+            value={realisateur}
+            onChange={(event) => setRealisateur(event.target.value)}
+            className="champ"
+          >
+            <option value="">Tous</option>
+            {realisateurs.map((nom) => (
+              <option key={nom} value={nom}>
+                {nom}
+              </option>
+            ))}
+          </select>
+        </div>
 
-        <label htmlFor="tri-films">Trier par</label>
-        <select id="tri-films" value={tri} onChange={(event) => setTri(event.target.value)}>
-          <option value="annee-asc">Année (plus ancien)</option>
-          <option value="annee-desc">Année (plus récent)</option>
-          <option value="titre">Titre (A → Z)</option>
-          <option value="note">Meilleure note</option>
-        </select>
+        <div>
+          <label htmlFor="tri-films" className="etiquette">
+            Trier par
+          </label>
+          <select
+            id="tri-films"
+            value={tri}
+            onChange={(event) => setTri(event.target.value)}
+            className="champ"
+          >
+            <option value="annee-asc">Année (plus ancien)</option>
+            <option value="annee-desc">Année (plus récent)</option>
+            <option value="titre">Titre (A → Z)</option>
+            <option value="note">Meilleure note</option>
+          </select>
+        </div>
       </section>
 
       {!isLoading && !error && (
-        <p aria-live="polite">
+        <p aria-live="polite" className="tabular mb-5 font-bold text-paper">
           {filmsTries.length} film{filmsTries.length > 1 ? 's' : ''} affiché
           {filmsTries.length > 1 ? 's' : ''}
         </p>
@@ -110,9 +132,12 @@ function FilmsPage() {
       ) : error ? (
         <ErrorMessage message={error} />
       ) : filmsTries.length === 0 ? (
-        <p>Aucun film trouvé.</p>
+        <p className="planche inline-block px-5 py-3 font-bold">Aucun film trouvé.</p>
       ) : (
-        <section aria-label="Liste des films">
+        <section
+          aria-label="Liste des films"
+          className="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-5 sm:gap-6"
+        >
           {filmsTries.map((film) => (
             <FilmCard
               key={film.id}

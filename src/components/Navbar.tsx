@@ -4,20 +4,26 @@ import { NavLink } from 'react-router'
 function Navbar() {
   return (
     <nav aria-label="Navigation principale">
-      <ul>
+      <ul className="m-0 flex list-none flex-wrap gap-2 p-0 sm:gap-3">
         <li>
-          <NavLink to="/" end>
+          <NavLink to="/" end className="plaque">
             Accueil
           </NavLink>
         </li>
         <li>
-          <NavLink to="/films">Films</NavLink>
+          <NavLink to="/films" className="plaque">
+            Films
+          </NavLink>
         </li>
         <li>
-          <NavLink to="/people">Personnages</NavLink>
+          <NavLink to="/people" className="plaque">
+            Personnages
+          </NavLink>
         </li>
         <li>
-          <NavLink to="/locations">Lieux</NavLink>
+          <NavLink to="/locations" className="plaque">
+            Lieux
+          </NavLink>
         </li>
       </ul>
     </nav>
